@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>THM Pet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --accent-primary: #72D350;
+  --accent-blue: #3B82F6;
+  --accent-danger: #EF4444;
+  --accent-warning: #F59E0B;
+  --border-light: #E5E7EB;
+  --card-bg: #FFFFFF;
+  --surface-primary: #FAF7F2;
+  --surface-secondary: #F5F5DC;
+  --surface-inverse: #1A1A1A;
+  --fg: #1A1A1A;
+  --fg2: #4B5563;
+  --fg-muted: #9CA3AF;
+  --fg-inv: #FFFFFF;
+  --font-h: 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-d: 'Geist Mono','SF Mono','Menlo',monospace;
+  --r-lg: 8px; --r-xl: 12px; --r-2xl: 16px; --r-full: 9999px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-h);background:var(--surface-primary);color:var(--fg);-webkit-font-smoothing:antialiased}
+.hidden{display:none!important}
+.card{background:var(--card-bg);border-radius:var(--r-2xl);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot-g{background:var(--accent-primary)}.dot-r{background:var(--fg-muted)}
+
+/* ===== Header ===== */
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:56px;background:var(--card-bg);border-bottom:1px solid var(--border-light)}
+.brand{display:flex;align-items:center;gap:8px}
+.brand-dot{width:10px;height:10px;border-radius:50%;background:var(--accent-primary)}
+.brand-name{font-weight:700;font-size:18px}
+.hdr-r{display:flex;align-items:center;gap:10px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-full);font-size:12px;font-weight:500}
+.badge-on{background:#ECFDF5;color:#059669}
+.badge-off{background:var(--card-bg);color:var(--fg-muted);border:1px solid var(--border-light)}
+.btn-s{padding:6px 12px;border-radius:var(--r-lg);border:1px solid var(--border-light);background:transparent;font-size:13px;color:var(--fg2);cursor:pointer;font-family:var(--font-h)}
+.btn-s:hover{background:var(--surface-secondary)}
+
+/* ===== Connect Page ===== */
+.conn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 56px);padding:20px;gap:32px}
+.conn-brand{text-align:center}
+.conn-title{font-size:36px;font-weight:700}
+.conn-sub{font-size:14px;color:var(--fg-muted);margin-top:4px}
+.conn-card{width:100%;max-width:480px;background:var(--surface-secondary);border-radius:var(--r-2xl);padding:32px 24px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.conn-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;background:var(--card-bg);border-radius:var(--r-full);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.conn-pill span:last-child{font-family:var(--font-d);font-size:12px;font-weight:500;color:var(--fg-muted)}
+.dev-box{width:120px;height:120px;background:#fff;border-radius:16px;border:1px solid var(--border-light);box-shadow:0 4px 12px rgba(0,0,0,.07);position:relative}
+.dev-panel{position:absolute;top:5px;left:5px;width:110px;height:110px;background:#F0EDE4;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.dev-screen{width:70px;height:70px;background:#2A2A2A;border-radius:2px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.dev-screen img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.conn-btn{width:120px;height:120px;background:var(--accent-primary);border-radius:50%;border:none;box-shadow:0 8px 24px rgba(114,211,80,.2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .2s}
+.conn-btn:hover{opacity:.9;box-shadow:0 8px 32px rgba(114,211,80,.35)}
+.conn-btn svg{width:40px;height:40px;fill:white}
+.conn-label{font-size:20px;font-weight:600}
+.conn-desc{font-size:14px;color:var(--fg2);text-align:center}
+.conn-note{font-size:12px;color:var(--fg-muted)}
+
+/* ===== Main: Mobile ===== */
+.main-m{padding:20px;display:flex;flex-direction:column;gap:20px;padding-bottom:40px}
+
+/* ===== Main: PC ===== */
+.main-p{display:flex;gap:32px;max-width:1200px;margin:0 auto;padding:40px 48px}
+.col-l{flex:1;display:flex;flex-direction:column;gap:24px}
+.col-r{width:380px;flex-shrink:0;display:flex;flex-direction:column;gap:24px}
+
+/* ===== Data Card ===== */
+.rt-card{padding:24px;display:flex;flex-direction:column;gap:16px}
+.rt-hdr{display:flex;justify-content:space-between;align-items:center}
+.rt-title{font-size:18px;font-weight:600}
+.live{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-full);background:#FEF3C7;font-size:11px;font-weight:600;color:#92400E}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--accent-warning);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.d-row{display:flex;gap:12px}
+.d-tile{flex:1;padding:16px;border-radius:var(--r-xl);background:var(--surface-secondary);display:flex;flex-direction:column;gap:6px}
+.d-tile .lb{font-size:11px;font-weight:500;color:var(--fg-muted)}
+.d-tile .vl{font-family:var(--font-d);font-size:28px;font-weight:600}
+.bat-row{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:var(--r-xl);background:var(--surface-secondary);flex:1}
+.bat-row .bat-lb{font-size:10px;color:var(--fg-muted)}
+.bat-row .bat-vl{font-family:var(--font-d);font-size:18px;font-weight:600}
+.cmf-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 16px;border-radius:var(--r-xl);background:#ECFDF5;flex:1}
+.cmf-tile .lb{font-size:10px;font-weight:500;color:var(--fg-muted)}
+.cmf-tile .vl{font-size:18px;font-weight:600;color:#059669}
+
+/* ===== Pet Card ===== */
+.pet-card-m{display:flex;align-items:center;gap:16px;padding:20px}
+.pet-card-p{background:var(--surface-inverse);border-radius:var(--r-2xl);padding:28px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.pet-av{width:64px;height:64px;border-radius:var(--r-xl);overflow:hidden;flex-shrink:0;background:var(--surface-secondary);display:flex;align-items:center;justify-content:center}
+.pet-av img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.pet-av-p{width:104px;height:104px;border-radius:var(--r-xl);background:var(--surface-secondary);display:flex;align-items:center;justify-content:center}
+.pet-av-p img{width:72px;height:72px;image-rendering:pixelated}
+.pet-info{display:flex;flex-direction:column;gap:4px;flex:1}
+.pet-nm{font-size:18px;font-weight:700}
+.pet-nm-p{font-size:26px;font-weight:700;color:var(--fg-inv)}
+.pet-tp{font-size:14px;color:var(--fg-muted)}
+.pet-rt{font-size:13px;font-weight:600;color:var(--accent-warning)}
+.pet-dy{font-size:12px;color:var(--fg-muted)}
+.pet-div{width:100%;height:1px;background:#374151}
+.pet-days-p{display:flex;align-items:center;justify-content:center;gap:8px}
+.pet-days-p .txt{font-size:15px;font-weight:500;color:var(--fg-inv)}
+
+/* ===== Config ===== */
+.cfg-card{padding:20px;display:flex;flex-direction:column;gap:16px}
+.cfg-title{font-size:16px;font-weight:600}
+.cfg-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--surface-secondary);border-radius:var(--r-xl)}
+.cfg-lb{font-size:14px;font-weight:500}
+.cfg-sel{font-family:var(--font-d);font-size:13px;color:var(--fg2);padding:4px 8px;border-radius:var(--r-lg);border:1px solid var(--border-light);background:var(--card-bg)}
+.cfg-slider{width:120px;accent-color:var(--accent-primary)}
+
+/* PC config */
+.cfg-card-p{padding:28px;display:flex;flex-direction:column;gap:20px}
+.cfg-title-p{font-size:18px;font-weight:600;margin-bottom:4px}
+.slider-row{display:flex;flex-direction:column;gap:12px}
+.slider-hdr{display:flex;align-items:center;justify-content:space-between}
+.slider-badge{display:inline-flex;padding:4px 12px;border-radius:var(--r-full);background:var(--surface-secondary);font-family:var(--font-d);font-size:13px;font-weight:500}
+.slider-full{width:100%;accent-color:var(--accent-primary);height:6px}
+.slider-lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--fg-muted)}
+.cfg-divider{width:100%;height:1px;background:var(--border-light)}
+.orient-opts{display:flex;gap:8px}
+.orient-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:var(--r-lg);font-size:13px;font-weight:500;border:1px solid var(--border-light);background:var(--surface-secondary);color:var(--fg2);cursor:pointer;flex:1;transition:all .2s}
+.orient-btn:hover{background:var(--border-light)}
+.orient-btn.active{background:var(--accent-primary);color:var(--fg-inv);border-color:var(--accent-primary);font-weight:600}
+
+/* ===== Danger ===== */
+.reset-btn{display:flex;align-items:center;justify-content:center;padding:14px 0;border-radius:var(--r-xl);border:1px solid #FECACA;background:transparent;color:var(--accent-danger);font-family:var(--font-h);font-size:14px;font-weight:500;cursor:pointer;width:100%}
+.reset-btn:hover{background:#FEF2F2}
+.danger-card{padding:24px;display:flex;flex-direction:column;gap:16px}
+.danger-title{font-size:16px;font-weight:600;color:var(--accent-danger)}
+.danger-desc{font-size:13px;color:var(--fg2);line-height:1.5}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 20px;border-radius:var(--r-full);background:var(--surface-inverse);color:var(--fg-inv);font-size:13px;font-weight:500;opacity:0;transition:opacity .3s;pointer-events:none;z-index:100}
+.toast.show{opacity:1}
+
+/* Responsive: show/hide */
+.pc-only{display:none}
+.mb-only{display:block}
+@media(min-width:768px){
+  .hdr{padding:0 48px;height:64px}
+  .brand-name{font-size:20px}
+  .pc-only{display:block}
+  .mb-only{display:none}
+  .d-tile .vl{font-size:36px}
+  .dev-box{width:160px;height:160px;border-radius:20px}
+  .dev-panel{top:8px;left:8px;width:143px;height:143px;border-radius:8px}
+  .dev-screen{width:88px;height:88px;border-radius:3px}
+  .conn-card{padding:40px 48px}
+  .conn-btn{width:140px;height:140px}
+}
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="hdr">
+  <div class="brand"><span class="brand-dot"></span><span class="brand-name">THM Pet</span></div>
+  <div class="hdr-r">
+    <span id="badge" class="badge badge-off"><span class="dot dot-r" id="badgeDot"></span><span id="badgeText">未连接</span></span>
+    <button id="btnDisc" class="btn-s hidden">断开连接</button>
+  </div>
+</div>
+
+<!-- ===== Connect Page ===== -->
+<div id="pgConn" class="conn">
+  <div class="conn-brand">
+    <div class="conn-title">THM Pet</div>
+    <div class="conn-sub">像素宠物温湿度计 · Pixel Pet Thermometer</div>
+  </div>
+  <div class="conn-card">
+    <div class="conn-pill"><span class="dot dot-r"></span><span>未连接</span></div>
+    <div class="dev-box"><div class="dev-panel"><div class="dev-screen"><img class="pet-img"></div></div></div>
+    <button class="conn-btn" id="btnConn"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11L12 23V1l5.5 5.5-11 11"/></svg></button>
+    <div class="conn-label">点击连接</div>
+    <div class="conn-desc" id="connDesc">通过蓝牙连接你的 THM Pet 设备</div>
+  </div>
+  <div class="conn-note">支持 Chrome / Edge / Android 浏览器</div>
+</div>
+
+<!-- ===== Main: Mobile ===== -->
+<div id="pgMainM" class="main-m mb-only hidden">
+  <div class="card rt-card">
+    <div class="rt-hdr"><span class="rt-title">实时数据</span><span class="live"><span class="live-dot"></span>Live</span></div>
+    <div class="d-row">
+      <div class="d-tile"><span class="lb">🌡️ 温度</span><span class="vl" id="mTemp">--.-°C</span></div>
+      <div class="d-tile"><span class="lb">💧 湿度</span><span class="vl" id="mHum">--%</span></div>
+    </div>
+    <div class="d-row">
+      <div class="bat-row"><span>🔋</span><div><div class="bat-lb">电量</div><div class="bat-vl" id="mBat">--%</div></div></div>
+      <div class="cmf-tile"><span class="lb">舒适度</span><span class="vl" id="mCmf">--</span></div>
+    </div>
+  </div>
+  <div class="card pet-card-m">
+    <div class="pet-av"><img class="pet-img"></div>
+    <div class="pet-info">
+      <div class="pet-nm pet-nm-v">--</div>
+      <span class="pet-rt pet-rt-v">--</span>
+      <span class="pet-dy pet-tp-v">--</span>
+      <span class="pet-dy pet-dy-v">--</span>
+    </div>
+  </div>
+  <div class="card cfg-card">
+    <span class="cfg-title">设备配置</span>
+    <div class="cfg-row"><span class="cfg-lb">刷新间隔</span><div style="display:flex;align-items:center;gap:8px"><input type="range" id="mSlider" class="cfg-slider" min="1" max="30" value="5"><span id="mSliderLb" style="font-family:var(--font-d);font-size:13px;min-width:50px">5 分钟</span></div></div>
+    <div class="cfg-row"><span class="cfg-lb">屏幕方向</span><select id="mRotate" class="cfg-sel"><option value="0">自动</option><option value="1">0°</option><option value="2">90°</option><option value="3">180°</option><option value="4">270°</option></select></div>
+  </div>
+  <button class="reset-btn hidden" id="mReset">恢复出厂设置</button>
+</div>
+
+<!-- ===== Main: PC ===== -->
+<div id="pgMainP" class="main-p pc-only hidden">
+  <div class="col-l">
+    <!-- Data -->
+    <div class="card rt-card">
+      <div class="rt-hdr"><span class="rt-title">实时数据</span><span class="live"><span class="live-dot"></span>实时</span></div>
+      <div class="d-row">
+        <div class="d-tile"><span class="lb">🌡️ 温度</span><span class="vl" id="pTemp">--.-°C</span></div>
+        <div class="d-tile"><span class="lb">💧 湿度</span><span class="vl" id="pHum">--%</span></div>
+        <div class="d-tile"><span class="lb">🔋 电量</span><span class="vl" id="pBat">--%</span></div>
+        <div class="d-tile"><span class="lb">😊 舒适度</span><span class="vl" id="pCmf" style="color:#059669">--</span></div>
+      </div>
+    </div>
+    <!-- Config -->
+    <div class="card cfg-card-p">
+      <div class="cfg-title-p">设备配置</div>
+      <div class="slider-row">
+        <div class="slider-hdr"><span style="font-size:14px;font-weight:500">刷新间隔</span><span class="slider-badge" id="pSliderBadge">5 分钟</span></div>
+        <input type="range" id="pSlider" class="slider-full" min="1" max="30" value="5">
+        <div class="slider-lbl"><span>1 分钟</span><span>30 分钟</span></div>
+      </div>
+      <div class="cfg-divider"></div>
+      <div><span style="font-size:14px;font-weight:500">屏幕方向</span>
+        <div class="orient-opts" style="margin-top:12px" id="pOrientOpts">
+          <button class="orient-btn active" data-v="0">自动</button>
+          <button class="orient-btn" data-v="1">0°</button>
+          <button class="orient-btn" data-v="2">90°</button>
+          <button class="orient-btn" data-v="3">180°</button>
+          <button class="orient-btn" data-v="4">270°</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-r">
+    <!-- Pet -->
+    <div class="pet-card-p">
+      <div class="pet-av-p"><img class="pet-img" style="width:72px;height:72px;image-rendering:pixelated"></div>
+      <span class="pet-nm-p pet-nm-v">--</span>
+      <span class="pet-tp pet-tp-v">--</span>
+      <span class="pet-rt pet-rt-v">--</span>
+      <div class="pet-div"></div>
+      <div class="pet-days-p"><span style="color:var(--accent-primary)">♥</span><span class="txt pet-dy-v">--</span></div>
+    </div>
+    <!-- Share -->
+    <div class="card" style="padding:24px;display:flex;flex-direction:column;gap:16px">
+      <span style="font-size:16px;font-weight:600">分享宠物</span>
+      <span style="font-size:13px;color:var(--fg2);line-height:1.5">生成宠物分享卡，展示你的宠物信息，分享到社交媒体！</span>
+      <button id="shareBtn" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 0;border-radius:var(--r-lg);background:var(--accent-primary);border:none;font-family:var(--font-h);font-size:14px;font-weight:600;color:var(--fg-inv);cursor:pointer">📤 生成分享卡片</button>
+    </div>
+    <!-- Danger (hidden — factory reset disabled on CH592) -->
+    <div class="card danger-card hidden">
+      <span class="danger-title">危险操作</span>
+      <span class="danger-desc">恢复出厂设置将清除所有宠物数据和设备配置，此操作不可撤销。</span>
+      <button class="reset-btn" id="pReset">恢复出厂设置</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TH_SVC=0xFFE0,TH_T=0xFFE1,TH_H=0xFFE2,TH_B=0xFFE3;
+const CFG_SVC=0xFFD0,CFG_INT=0xFFD1,CFG_PET=0xFFD2,CFG_ROT=0xFFD3,CFG_RST=0xFFD4,CFG_TM=0xFFD5;
+const PN=['小橘','豆豆','冰冰','团子','墨墨','智智'];
+const PT=['Cat · 猫咪','Shiba · 柴犬','Penguin · 企鹅','Hamster · 仓鼠','Panda · 熊猫','Owl · 猫头鹰'];
+const RN=['普通','稀有','传说'],RS=['★','★★','★★★'];
+const PI=[
+"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAAAAACPAi4CAAAB3UlEQVRYCaXBAVYbVwBFMd39L/r12zMkIbgtHEvNe5r3NO9p3tO8p3lP857mlmO+IcdcmluO+YYcc2lumcz/ycRcmltGzH8JI3Npbhlh/kPmyFyaW+Yh5rWYp8yluWUeYv5F5ilzaW6ZS5gvYm6ZS3PL3GK+iLllLs0tczRk8sk0ZI7MpblljubIC0PmyFyaW+aIIfNJhpgjc2lumSPmaL4Kc2QuzS1zxPyrzEPm0twyR/MNmUtzy3xb5tLcYr4pc2s+ZL4pc2s+ZL4pc2s+ZL4pc2sumR/IPDVPMT+QeWqeYn4g89Q8xfxA5ql5yvxEzENzxPxQ5miOmB/KHM0R80vMV2F+yRzNEfMhx3yRYz5kjuaIucVi/hKLuWWO5oi5ZI7MJ5kjc8kczRFzyRyZTzJH5pI5miPmhzJHc8T8UOZo8jA/lIc1+WW+JR+mecjT/CXM3zKZh+Yh5oUwr8QcDTnmpealPExDjsn8liGG5g+ZJqZ5ysP8lhFG5g855qk5cpk/5Zgwn+RhjiaX+UsMYT7LckwTc8R8SwwxzYeYb8l8aH4L8z/C/NL8FuZ/xPzWfJJjXsvD/Kn5JA/zUo75pPks1ryS+aL5Kq/NV80LeWm+at7TvKd5T/Oe5j3/AAnn6wH0Z49gAAAAAElFTkSuQmCC",
+"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAAAAACPAi4CAAACDklEQVRYCaXBAVLcCgIFMfX9D/3Wxh42DkN+UkjNzzQ/0/xM8zPNzzSfcpg/y2E+NS85zR/lNJ+aW4yYb8WQeWlumUPmW5lDzK25ZQ4x38kcYm7NLfMh81bmQ8ytuWU+xLwR8yHm1lwyh4ZMHkZzaMjcmkvm0JC3hgyZW3PJHGJymU9hxJC5NZfMIYbMQ+YQQ+bWXDLkMN/IYcjcmkuGHOYbOQyZW3PJEOZ7MWRuzSVDzJ/EyNyaS4bMn2Vkbs0l5m9lbs0t85dibs0t85cyL80tc8t8EXPL3JpL5hLmizC3zKW5ZC6Z95pLzKW5ZP5e5tKcYv5FzKk5Zf5N5tScMv8mc2pOmU8xX8T8X+bUnDKfcpinHOZT5tScMi85zVNO85I5NafMS07zlNO8ZE7NKfOSw/wuh3nJnJpD5lfNf4qhIfNWTvNODA2ZN3KbdzI0ZN7Iy7yRoSHzRl7mjQwNmXfyYd7K0JB5Jx/mrQwNmffCvJehIfPUXDIfMk8ZGjJPMeQwh5iHGBpinmLyYcQ8ZQ7NKfOU23Kap8ypOWWewsiE+U3m1Jwyv8vIyPwuc2pOYZ4yGjJPmUtzyTxlPsQ8ZS7NJeYp5pB5iLk1t5iHGGIeMi/NpzC/yml+FeZT8ynMr3KYhzCfml81/yHmF81DDvNeDvPQPOQwb+U0D81XeW++ar7Ke/NV8zPNzzQ/8z94UAYQT5/QpgAAAABJRU5ErkJggg==",
+"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAAAAACPAi4CAAABs0lEQVRYCaXBCXLbMAAEMOz/H70TSflgHDeaEZC6J3VP6p7UPal7Uvek7kndk/om3tQXqS9iU79LfRG7+lXqU3xRH1If4qv6KfVD/F9tUrv4Q21S7+KCepN6FxfUm9RLDDXFu1riUC+plxhqine1xFBPqac41Euc6iWop9RTHOolTvUSh3pIPQS1iak2QZ1SD0FtYqhdUKfUQ1CbGGoX1Cn1ENQmhtoFdUo9hNrFULugTqklqCXUEENNoZagptQS1BSHOsRQQ1BLUFNqCWqICnWIQx1CQw1BTaklqCFK1CZK1BDUlFqCGlKnqEPqh6Cm1BLUJrVEbYKaUktQmyhSUZugptQS1CYoQW2CmlJLULuggtoENaWWoH6IqX4IakotQV0Th5pSSwx1QQw1paaY6oIYakoNsdQFsdQhNcRUl8RUhxSx1EWxlBSx1EWxlJQ41UVxqpQ41UVxqpSgQV0UKqjUKahLglpSD0FdEIdaUg9BXRDUKfUU6m9BPaRegvpDUE+pl6D+EOoltYmhfhWH2qQ+xRf1IfUpvqgPqXtS96TuSd2Tuid1T+qe1D3/ADlkvAFRBH+4AAAAAElFTkSuQmCC",
+"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAAAAACPAi4CAAABnklEQVRYCaXBAUIqCQIFsdT9D/22EVphlfkoSfOe5j3Ne5r3NO9p3tO8p3lP857mXi7miVzMneZeLuaJXMyd5kvmIvODzEXmU/Mlc5H5QeYi86k5ZU6Z/5M5ZW6aU+aUyZ3JnDI3zSlDDDFfchhiZG6aU0YYYu7EEEbmpjll5DBP5DAyN80pQ5gnwpC5aU4ZMv8hQ+amOYV5Qcyp+ZJ5QeZT8yXzgsyn5lPmJZlTc8q8KHPTnDIvytw0NzEvytw0V5lfyHxorjK/kPnQXGV+IfOhucp8iXmU+ZL50FyE+RLmXphTDnNoLsJ8ymHu5DCnHObQEOZODnMnh7kTQ0PmQZh7OcyDjIbMo5hHmUcZjcy9zI8yd2KazB9lTeaPsibzTA7zTNZknslhnsmazHOZp7Im813mornIfJc1me8yh5hD5rusyfwky8VkfpI1mZ/kMHKYn2QNzV9kNGT+IKMh8wcZDZnfi9EcYn4n5tBcZH4n5tBcNS8Ka66aq1zNP+TDXDUP8k9zr3mQf5kHzXua9zTvad7TvKd5T/Oe5j3/A4Fr0AHFOM8lAAAAAElFTkSuQmCC",
+"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAAAAACPAi4CAAABwklEQVRYCaXBC1JqWQBFsez5D3q1h6uC/Sg/RbK8ZnnN8prlNctrltcsr1lesxxzyc/mkmM55l1+NJccC3OX781dWJgHYZ4J8yAs81XMM2EexTL/yDPzjyzzjzwz/8gyX+Rb8yjLPMr35lGWucvP5i7LfMjvzIcs8yG/Mx+yMEd+b46wMEd+b46wvBnyF0PeLMfkbybHckz+ZnIsjPzZhIXJ3bzJ/82b3E1YmNzNm/zfvMndhIXJh3mXR/Mh7yYsTC7zKY/mQ95NWJhc5lMezV1uJiyTyzzIo7nLu8kyucwRQx4NMUcuk2VymTd5M/JohDlymSyTY46MRh6NRubIMVkmxxyZmzyam8yRY7JMjrlpbvJobpqbHJNlcsyD/N88yDFZJsc8yDFHjnmQY7JMjvmUyxy5zKcck2VyzKdc5shlPuWYLJPL3ORucjc3uUyWyWVucje5m5tcJsvkiQkTJk9MlskTkzkyeWKyTJ4aMuSpycLkick3JixM/m7CwuTvJiyM/NEQlmPyN5NjuRn5vZGb5d3Iz+aSy/JhjnxvjnxYvph3zXP5YvlifpIvlq/me/lqec3ymuU1y2uW1yyvWV7zH/AL3gElDbwZAAAAAElFTkSuQmCC",
+"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAAAAACPAi4CAAAB/0lEQVRYCaXBAXLUWgJFMZ39L/qOn50wgWryQ7XUvKd5T/Oe5j3Ne5r3NO9p3tMcMf8k5tJcwvyTmEtzyWR+KpO5NJdM5odiMpfmkiHzExkyl+aSIcx/CUPm0lwyR8x3cpkjc2kumVuO+Ytc5pa5NLfMI9+YD5lbc8t8yN/Nh8ytucVcYv4uDDG35kNGWOa1XEbmQ/MIc8t8K8yjeWR+CfNVLvMp82iOmK9ivgjzfzFHc2T+kPmU+UPmaI7Mn5oPMX/IHA2ZFzJH5oUMDZkXMkfmhQwNmQ855pHJPHKbR4aGzCO3eWQyj9zmkaEhc8QcmSOTOTJHzJGhyTwyMZlH5pGJyTwyTeaWEUbmyBwZYWRumSZza8hlMkfmyMgxzS3TZG5NHsvcmiOT2zS3TJO5NblN5qtMbtPcMk3m1uQ2ma8yuU1zyzSZWybHZL7K5JjMLdNkbplcRuarTC4jc8s0mUfmlvlT5pZ5ZJrMI+bIHDnmyFxiPmSazKfc5hYT5shtPmWazC855hYT5sgxv2SaMK/EhHkhTBPmpRzzUphGzEs55qUMDWFeyrwUhoYwL2VeCkNDLvMvchmaI8zPhTmaI8zPhTmaWy7zM2EezS2X+Zkwj+ZTjvleLvNL8ynHfC+X+aX5Xb43v2t+l+/N75r3NO9p3tO8p3lP857mPc17/gcH6RcQZGe5HQAAAABJRU5ErkJggg==",
+];
+
+let dev,srv,thSvc,cfgSvc,cT,cH,cB,cInt,cPet,cRot,cRst,cTm;
+const isPC=()=>window.innerWidth>=768;
+
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
+
+function setConn(on){
+  document.getElementById('pgConn').classList.toggle('hidden',on);
+  if(on){
+    if(isPC()){document.getElementById('pgMainP').classList.remove('hidden');document.getElementById('pgMainM').classList.add('hidden')}
+    else{document.getElementById('pgMainM').classList.remove('hidden');document.getElementById('pgMainP').classList.add('hidden')}
+  }else{
+    document.getElementById('pgMainP').classList.add('hidden');
+    document.getElementById('pgMainM').classList.add('hidden');
+  }
+  document.getElementById('btnDisc').classList.toggle('hidden',!on);
+  const b=document.getElementById('badge'),d=document.getElementById('badgeDot'),t=document.getElementById('badgeText');
+  if(on){b.className='badge badge-on';d.className='dot dot-g';t.textContent='已连接'}
+  else{b.className='badge badge-off';d.className='dot dot-r';t.textContent='未连接'}
+}
+
+function comfort(t,h){
+  if(t>=20&&t<=26&&h>=40&&h<=60)return'舒适';
+  if((t>=17&&t<20)||(t>26&&t<=30))return'一般';
+  if((t>=10&&t<17)||(t>30&&t<=35))return'不适';
+  return'极端';
+}
+
+function setData(id,v){document.querySelectorAll('#'+id).forEach(e=>e.textContent=v)}
+function updTemp(v){['mTemp','pTemp'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=v.toFixed(1)+'°C'})}
+function updHum(v){['mHum','pHum'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=Math.round(v)+'%'})}
+function updBat(v){['mBat','pBat'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=v+'%'})}
+function updCmf(){
+  const t=parseFloat(document.getElementById(isPC()?'pTemp':'mTemp')?.textContent);
+  const h=parseInt(document.getElementById(isPC()?'pHum':'mHum')?.textContent);
+  if(!isNaN(t)&&!isNaN(h)){const c=comfort(t,h);['mCmf','pCmf'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=c})}
+}
+function updPet(type,rarity,birthday){
+  const img=type<6?PI[type]:PI[0];
+  const nm=type<6?PN[type]:'未知';
+  const tp=type<6?PT[type]:'';
+  const rt=rarity<3?RS[rarity]+' '+RN[rarity]:'--';
+  document.querySelectorAll('.pet-img').forEach(e=>e.src=img);
+  document.querySelectorAll('.pet-nm-v').forEach(e=>e.textContent=nm);
+  document.querySelectorAll('.pet-tp-v').forEach(e=>e.textContent=tp);
+  document.querySelectorAll('.pet-rt-v').forEach(e=>e.textContent=rt);
+  // Companion days
+  let daysTxt='--';
+  if(birthday>0){
+    const now=Math.floor(Date.now()/1000);
+    const days=Math.max(0,Math.floor((now-birthday)/86400));
+    daysTxt='已陪伴 '+days+' 天';
+  }
+  document.querySelectorAll('.pet-dy-v').forEach(e=>e.textContent=daysTxt);
+}
+
+// Connect
+document.getElementById('btnConn').onclick=async()=>{
+  const btn=document.getElementById('btnConn');
+  const desc=document.getElementById('connDesc');
+  try{
+    btn.style.opacity='.5';btn.disabled=true;
+    desc.textContent='正在搜索设备...';
+
+    dev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'THM Pet'}],optionalServices:[TH_SVC,CFG_SVC]});
+    dev.addEventListener('gattserverdisconnected',()=>{setConn(false);toast('设备已断开')});
+
+    desc.textContent='正在连接...';
+    srv=await dev.gatt.connect();
+    toast('已连接 '+dev.name);
+
+    desc.textContent='正在读取数据...';
+    thSvc=await srv.getPrimaryService(TH_SVC);
+    cfgSvc=await srv.getPrimaryService(CFG_SVC);
+    cT=await thSvc.getCharacteristic(TH_T);
+    cH=await thSvc.getCharacteristic(TH_H);
+    cB=await thSvc.getCharacteristic(TH_B);
+    cInt=await cfgSvc.getCharacteristic(CFG_INT);
+    cPet=await cfgSvc.getCharacteristic(CFG_PET);
+    cRot=await cfgSvc.getCharacteristic(CFG_ROT);
+    cRst=await cfgSvc.getCharacteristic(CFG_RST);
+    cTm=await cfgSvc.getCharacteristic(CFG_TM);
+
+    // Time sync
+    await cTm.writeValue(new Uint32Array([Math.floor(Date.now()/1000)]).buffer);
+    toast('时间已同步');
+
+    // Notifications
+    cT.addEventListener('characteristicvaluechanged',e=>{updTemp(e.target.value.getInt16(0,true)/10);updCmf()});
+    cH.addEventListener('characteristicvaluechanged',e=>{updHum(e.target.value.getUint16(0,true)/10);updCmf()});
+    cB.addEventListener('characteristicvaluechanged',e=>{updBat(e.target.value.getUint8(0))});
+    await cT.startNotifications();await cH.startNotifications();await cB.startNotifications();
+
+    // Initial read
+    updTemp((await cT.readValue()).getInt16(0,true)/10);
+    updHum((await cH.readValue()).getUint16(0,true)/10);
+    updBat((await cB.readValue()).getUint8(0));
+    updCmf();
+
+    // Config
+    const iv=(await cInt.readValue()).getUint8(0);
+    ['mSlider','pSlider'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=iv});
+    document.getElementById('mSliderLb').textContent=iv+' 分钟';
+    document.getElementById('pSliderBadge').textContent=iv+' 分钟';
+
+    const rv=(await cRot.readValue()).getUint8(0);
+    const ms=document.getElementById('mRotate');if(ms)ms.value=rv;
+    document.querySelectorAll('#pOrientOpts .orient-btn').forEach(b=>{b.classList.toggle('active',parseInt(b.dataset.v)===rv)});
+
+    // Pet info (6 bytes: type, rarity, birthday_u32_le)
+    const pd=await cPet.readValue();
+    const petType=pd.getUint8(0);
+    const petRarity=pd.getUint8(1);
+    const petBirthday=pd.byteLength>=6?pd.getUint32(2,true):0;
+    updPet(petType,petRarity,petBirthday);
+
+    setConn(true);
+  }catch(err){
+    console.error(err);
+    if(err.name==='NotFoundError') toast('未选择设备');
+    else if(err.name==='SecurityError') toast('需要 HTTPS 或 localhost');
+    else toast('连接失败: '+err.message);
+  }finally{
+    btn.style.opacity='1';btn.disabled=false;
+    desc.textContent='通过蓝牙连接你的 THM Pet 设备';
+  }
+};
+
+// Disconnect
+document.getElementById('btnDisc').onclick=()=>{if(dev&&dev.gatt.connected)dev.gatt.disconnect()};
+
+// Interval sliders
+['mSlider','pSlider'].forEach(id=>{
+  const el=document.getElementById(id);if(!el)return;
+  el.oninput=()=>{
+    const v=el.value;
+    document.getElementById('mSliderLb').textContent=v+' 分钟';
+    document.getElementById('pSliderBadge').textContent=v+' 分钟';
+    ['mSlider','pSlider'].forEach(sid=>{const s=document.getElementById(sid);if(s&&s!==el)s.value=v});
+  };
+  el.onchange=async()=>{
+    try{await cInt.writeValue(new Uint8Array([parseInt(el.value)]));toast('刷新间隔: '+el.value+' 分钟')}catch(e){toast('写入失败')}
+  };
+});
+
+// Rotate: mobile select
+document.getElementById('mRotate').onchange=async function(){
+  const v=parseInt(this.value);
+  try{await cRot.writeValue(new Uint8Array([v]));toast('屏幕方向已更新');
+    document.querySelectorAll('#pOrientOpts .orient-btn').forEach(b=>{b.classList.toggle('active',parseInt(b.dataset.v)===v)});
+  }catch(e){toast('写入失败')}
+};
+
+// Rotate: PC buttons
+document.querySelectorAll('#pOrientOpts .orient-btn').forEach(btn=>{
+  btn.onclick=async()=>{
+    const v=parseInt(btn.dataset.v);
+    try{await cRot.writeValue(new Uint8Array([v]));toast('屏幕方向已更新');
+      document.querySelectorAll('#pOrientOpts .orient-btn').forEach(b=>b.classList.toggle('active',parseInt(b.dataset.v)===v));
+      document.getElementById('mRotate').value=v;
+    }catch(e){toast('写入失败')}
+  };
+});
+
+// Reset
+['mReset','pReset'].forEach(id=>{
+  document.getElementById(id).onclick=async()=>{
+    if(!confirm('确定要恢复出厂设置吗？\n\n将清除所有宠物数据和配置，此操作不可撤销。'))return;
+    try{await cRst.writeValue(new Uint8Array([0xAA]));toast('设备正在重置...')}catch(e){toast('重置失败')}
+  };
+});
+
+// Web Bluetooth check
+if(!navigator.bluetooth){
+  document.getElementById('connDesc').textContent='当前浏览器不支持 Web Bluetooth';
+  document.getElementById('btnConn').style.opacity='.5';
+  document.getElementById('btnConn').disabled=true;
+}
+
+// Share card
+document.getElementById('shareBtn')?.addEventListener('click',()=>{
+  const c=document.createElement('canvas');c.width=400;c.height=300;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle='#1A1A1A';ctx.fillRect(0,0,400,300);
+  ctx.fillStyle='#FAF7F2';ctx.fillRect(10,10,380,280);
+  ctx.fillStyle='#1A1A1A';ctx.font='bold 24px Inter,sans-serif';
+  const nm=document.querySelector('.pet-nm-v')?.textContent||'--';
+  const rt=document.querySelector('.pet-rt-v')?.textContent||'--';
+  const tp=document.querySelector('.pet-tp-v')?.textContent||'';
+  ctx.fillText(nm,180,100);
+  ctx.font='16px Inter,sans-serif';ctx.fillStyle='#F59E0B';
+  ctx.fillText(rt,180,130);
+  ctx.fillStyle='#9CA3AF';ctx.font='13px Inter,sans-serif';
+  ctx.fillText(tp,180,155);
+  ctx.fillText('THM Pet · 像素宠物温湿度计',80,270);
+  // Draw pet image
+  const img=new Image();
+  img.onload=()=>{ctx.imageSmoothingEnabled=false;ctx.drawImage(img,30,60,120,120);
+    c.toBlob(blob=>{const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='thm-pet-card.png';a.click();URL.revokeObjectURL(url);toast('分享卡片已保存')});
+  };
+  img.src=document.querySelector('.pet-img')?.src||PI[0];
+});
+
+// Default pet image
+document.querySelectorAll('.pet-img').forEach(e=>e.src=PI[0]);
+</script>
+</body>
+</html>
